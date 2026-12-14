@@ -1,7 +1,7 @@
 ---
 services:
   new_db:
-    image: sujitharao/python:db
+    image: sujitharaoo/python:db
     deploy:
       replicas: 1
     ports:
@@ -10,7 +10,7 @@ services:
       - mynetwork
 
  new_auth_service:
-    image: sujitharao/python:auth
+    image: sujitharaoo/python:auth
     deploy:
       replicas: 1
     ports:
@@ -18,11 +18,11 @@ services:
     networks:
       - mynetwork
     depends_on:
-      - db
+      - new_db
     
 
   new_book_service:
-    image: sujitharao/python:book
+    image: sujitharaoo/python:book
     deploy:
       replicas: 1
     ports:
@@ -30,9 +30,9 @@ services:
     networks:
       - mynetwork
     depends_on:
-      - db
+      - new_db
   new_borrow_service:
-    image: sujitharao/python:borrow
+    image: sujitharaoo/python:borrow
     deploy:
       replicas: 1
     ports:
@@ -40,10 +40,10 @@ services:
     networks:
       - mynetwork
     depends_on:
-      - db
+      - new_db
 
   new_frontend:
-    image: sujitharao/python:frontend
+    image: sujitharaoo/python:frontend
     deploy:
       replicas: 1
     ports:
@@ -51,9 +51,9 @@ services:
     networks:
       - mynetwork
     depends_on:
-      - auth_service
-      - book_service
-      - borrow_service
+      - new_auth_service
+      - new_book_service
+      - new_borrow_service
 
 networks:
   mynetwork:

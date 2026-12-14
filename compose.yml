@@ -1,6 +1,6 @@
 ---
 services:
-  db:
+  new_db:
     image: sujitharao/python:db
     deploy:
       replicas: 1
